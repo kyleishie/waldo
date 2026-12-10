@@ -1,7 +1,7 @@
 # ADR 0092: Pin external trainers as model identity
 
 Status: accepted
-- Implementation: planned; rebuild design gate precedes implementation.
+- Implementation: planned.
 
 ## Context
 
@@ -11,7 +11,8 @@ the program and environment that define the resulting model.
 
 ## Decision
 
-- Compose stays schema 1, with optional top-level `trainer` and `tokenizer`.
+- A compose selects external applications through optional top-level `trainer`
+  and `tokenizer` blocks.
   Without a trainer, native behavior is unchanged; old strict readers refuse
   these blocks. Stages retain native data, budget, seed, evaluation, selection,
   conversation and slice fields; only trainer settings belong in `recipe`.
@@ -19,7 +20,7 @@ the program and environment that define the resulting model.
   entrypoint, commands, launch profiles, objectives, output, schema-file paths,
   and named `python-lock` environments. Capabilities have this one owner.
   Static architecture and recipe JSON Schemas permit validation without code
-  execution. There is no `probe` command.
+  execution.
 - NDJSON `resolve` returns each stage's complete recipe, batch decomposition,
   frameworks, devices and driver/CUDA evidence. A second single-process
   resolve must preserve the recipe hash. `train` exchanges begin, events and
@@ -45,8 +46,8 @@ the program and environment that define the resulting model.
 
 - Interrupted/uninterrupted conformance is mandatory; byte-identical claims
   apply only to tested configurations. Built-in contracts are not relaxed.
-- Source URLs reject credentials (M3); environment reuse independently verifies
-  trusted contents and rejects unverified bytecode (M1/F1).
+- Source URLs reject credentials; environment reuse independently verifies
+  trusted contents and rejects unverified bytecode.
 - Builds on [0017](0017-portable-training-backend-contract.md),
   [0018](0018-training-profile-and-worker-protocol.md), [0029](0029-resumable-training-checkpoints.md),
   [0030](0030-deterministic-heldout-evaluation.md), [0046](0046-portable-subword-tokenization.md),
